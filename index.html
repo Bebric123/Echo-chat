@@ -3,26 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Эхо-чат</title>
-  <link rel="stylesheet" href="style.css">
+  <title>Практика — задания</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      margin: 2rem;
+      max-width: 36rem;
+      line-height: 1.5;
+      color: #0f172a;
+    }
+    h1 { font-size: 1.35rem; margin-top: 0; }
+    ul { padding-left: 1.25rem; }
+    li { margin: 0.5rem 0; }
+    a { color: #2563eb; }
+    code { font-size: 0.9em; }
+  </style>
 </head>
 <body>
-  <div class="app">
-    <h1>Чат с эхо-сервером</h1>
-    <div class="toolbar">
-      <input
-        type="text"
-        id="messageInput"
-        placeholder="Здесь вводится текст сообщения"
-        autocomplete="off"
-      />
-      <button type="button" id="sendBtn">Отправить</button>
-      <button type="button" id="geoBtn">Гео-локация</button>
-    </div>
-    <div class="status" id="status" aria-live="polite"></div>
-    <div class="chat" id="chat" role="log" aria-relevant="additions"></div>
-  </div>
-
-  <script src="script.js"></script>
+  <h1>Итоговая практика — решения</h1>
+  <p>Откройте нужную папку (или перейдите по ссылке):</p>
+  <ul>
+    <li><a href="toggle-icon-button/index.html">toggle-icon-button</a> — кнопка с <code>icon_01</code> / <code>icon_02</code></li>
+    <li><a href="screen-size-alert/index.html">screen-size-alert</a> — размеры экрана через <code>alert</code></li>
+    <li><a href="echo-chat/index.html">echo-chat</a> — эхо-чат WebSocket и ссылка OpenStreetMap по геолокации</li>
+  </ul>
 </body>
 </html>

@@ -1,5 +1,5 @@
-// В задании указан wss://echo-ws-service.herokuapp.com — сейчас хост часто недоступен (Heroku 404 / приложение снято).
-// Рабочая замена для той же логики «отправил — получил эхо»: публичный сервер Ably.
+// Задание: эхо-сервер из методички — wss://echo-ws-service.herokuapp.com (часто недоступен, 404).
+// Рабочая замена с той же семантикой «эхо»: wss://echo.websocket.org
 const WS_URL = "wss://echo.websocket.org";
 
 const chatEl = document.getElementById("chat");
@@ -23,9 +23,9 @@ function appendBubble(text, direction, isHtml = false) {
     const div = document.createElement("div");
     div.className = `bubble bubble--${direction === "out" ? "out" : "in"}`;
     if (isHtml) {
-    div.innerHTML = text;
+        div.innerHTML = text;
     } else {
-    div.textContent = text;
+        div.textContent = text;
     }
     chatEl.appendChild(div);
     chatEl.scrollTop = chatEl.scrollHeight;
@@ -41,33 +41,33 @@ function connect() {
     socket = new WebSocket(WS_URL);
 
     socket.addEventListener("open", () => {
-    setStatus("Соединение установлено");
-    sendBtn.disabled = false;
-    geoBtn.disabled = false;
-    if (reconnectTimer) {
-        clearTimeout(reconnectTimer);
-        reconnectTimer = null;
-    }
+        setStatus("Соединение установлено");
+        sendBtn.disabled = false;
+        geoBtn.disabled = false;
+        if (reconnectTimer) {
+            clearTimeout(reconnectTimer);
+            reconnectTimer = null;
+        }
     });
 
     socket.addEventListener("message", (event) => {
-    const raw = typeof event.data === "string" ? event.data : String(event.data);
-    if (ignoreIncomingCount > 0) {
-        ignoreIncomingCount -= 1;
-        return;
-    }
-    appendBubble(raw, "in");
+        const raw = typeof event.data === "string" ? event.data : String(event.data);
+        if (ignoreIncomingCount > 0) {
+            ignoreIncomingCount -= 1;
+            return;
+        }
+        appendBubble(raw, "in");
     });
 
     socket.addEventListener("close", () => {
-    setStatus("Соединение закрыто. Переподключение через 2 с…");
-    sendBtn.disabled = true;
-    geoBtn.disabled = true;
-    reconnectTimer = setTimeout(connect, 2000);
+        setStatus("Соединение закрыто. Переподключение через 2 с…");
+        sendBtn.disabled = true;
+        geoBtn.disabled = true;
+        reconnectTimer = setTimeout(connect, 2000);
     });
 
     socket.addEventListener("error", () => {
-    setStatus("Ошибка WebSocket", true);
+        setStatus("Ошибка WebSocket", true);
     });
 }
 
@@ -80,8 +80,8 @@ function handleSend() {
     const text = inputEl.value.trim();
     if (!text) return;
     if (!socket || socket.readyState !== WebSocket.OPEN) {
-    setStatus("Нет соединения с сервером", true);
-    return;
+        setStatus("Нет соединения с сервером", true);
+        return;
     }
     appendBubble(text, "out");
     sendText(text);
@@ -89,31 +89,26 @@ function handleSend() {
     inputEl.focus();
 }
 
-/**
- * Текст ошибки геолокации на русском + что проверить.
- * Англ. «Failed to query location from network service» — сбой сетевого определения места в Chrome (часто из‑за Высокой точности / file:// / Windows).
- */
 function explainGeoError(err) {
     const code = err && err.code;
     const msg = (err && err.message) || "";
     const fromFile = window.location.protocol === "file:";
     let hint =
-        "Откройте страницу через локальный сервер (например, в папке проекта: npx --yes serve -l 3000), затем зайдите на http://127.0.0.1:3000. ";
+        "Откройте страницу через локальный сервер (например: npx --yes serve -l 3000), адрес http://127.0.0.1:3000. ";
     hint +=
-        "В Windows: Параметры → Конфиденциальность → Местоположение — включите для приложений и для браузера. ";
-    hint += "В Chrome: настройки сайта → разрешить геолокацию; отключите VPN, если мешает.";
+        "В Windows: Параметры → Конфиденциальность → Местоположение. ";
+    hint += "В Chrome разрешите геолокацию для сайта.";
 
     if (code === 1) {
         return "Доступ к геолокации запрещён. Разрешите запрос в адресной строке или в настройках сайта.";
     }
     if (code === 3) {
-        return "Истекло время ожидания координат. Проверьте сеть и GPS, попробуйте снова.";
+        return "Истекло время ожидания координат. Попробуйте снова.";
     }
     if (/network service/i.test(msg) || code === 2) {
         return (
             "Браузер не смог определить место через сетевой сервис. " +
-            "Чаще всего помогает открыть сайт не как файл с диска, а по http://localhost, " +
-            "и запрос без «высокой точности» (уже так в коде). " +
+            "Откройте сайт по http://localhost, не как файл с диска. " +
             hint
         );
     }

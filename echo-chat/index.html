@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Эхо-чат и геолокация</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <h1>Чат с эхо-сервером</h1>
+    <div class="toolbar">
+      <input
+        type="text"
+        id="messageInput"
+        placeholder="Здесь вводится текст сообщения"
+        autocomplete="off"
+      />
+      <button type="button" id="sendBtn">Отправить</button>
+      <button type="button" id="geoBtn">Гео-локация</button>
+    </div>
+    <div class="status" id="status" aria-live="polite"></div>
+    <div class="chat" id="chat" role="log" aria-relevant="additions"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

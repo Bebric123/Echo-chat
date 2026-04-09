@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Переключение icon_01 / icon_02</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="wrap">
+    <h1>Кнопка с переключением иконок</h1>
+    <p class="hint">По нажатию отображается <code>icon_01</code> или <code>icon_02</code>.</p>
+    <button type="button" id="iconBtn" class="icon-button" aria-label="Переключить иконку" aria-pressed="false">
+      <img id="iconImg" src="icon_01.svg" width="64" height="64" alt="" decoding="async" />
+    </button>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
